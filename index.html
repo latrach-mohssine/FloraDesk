@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FloraDesk · Gestion de pépinière</title>
+    <link rel="stylesheet" href="assets/tailwind.css" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#inventory">Aller à l’inventaire</a>
+    <header>
+      <div class="wrap flex items-center justify-between">
+        <a class="brand" href="#dashboard">FloraDesk<span>✳</span></a>
+        <nav class="flex gap-4" aria-label="Navigation principale">
+          <a href="#inventory">Inventaire</a><a href="#meteo">Météo</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="dashboard" aria-labelledby="title">
+        <div class="heading">
+          <p class="eyebrow">Gestion de pépinière</p>
+          <h1 id="title">Tableau de bord</h1>
+        </div>
+        <div class="overview">
+          <div class="kpis">
+            <article>
+              <h2>Références</h2>
+              <strong id="refs">—</strong><small>Variétés au catalogue</small>
+            </article>
+            <article>
+              <h2>Stock total</h2>
+              <strong id="units">—</strong><small>Unités en inventaire</small>
+            </article>
+            <article>
+              <h2>Valeur du stock</h2>
+              <strong id="value">—</strong><small>Dirhams marocains</small>
+            </article>
+          </div>
+          <section id="meteo">
+            <h2>Météo du jour</h2>
+            <form id="weatherForm" class="flex gap-2">
+              <label for="city" class="sr-only">Ville de la pépinière</label
+              ><input
+                id="city"
+                required
+                maxlength="100"
+                placeholder="Ville"
+                list="cities"
+              /><datalist id="cities">
+                <option>Agadir</option>
+                <option>Berkane</option>
+                <option>Rabat</option>
+                <option>Youssoufia</option>
+                <option>Nador</option>
+                <option>Safi</option>
+                <option>Casablanca</option>
+                <option>Marrakech</option>
+                <option>Meknès</option></datalist
+              ><button type="button">Consulter</button>
+            </form>
+            <div id="forecast" role="status"></div>
+            <a class="weather-credit" href="https://open-meteo.com/"
+              >Météo par Open-Meteo</a
+            >
+          </section>
+        </div>
+      </section>
+      <section id="inventory" aria-labelledby="inventoryTitle">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <h2 id="inventoryTitle">Inventaire botanique</h2>
+          <a class="primary link-button" id="add" href="plant.html"
+            >＋ Ajouter une plante</a
+          >
+        </div>
+        <div class="filters">
+          <label for="search"
+            >Recherche<input
+              id="search"
+              type="search"
+              placeholder="Nom commun ou scientifique" /></label
+          ><label for="category"
+            >Catégorie<select id="category">
+              <option value="">Toutes les catégories</option>
+              <option>Arbre fruitier</option>
+              <option>Aromatique</option>
+              <option>Plante d&#x27;intérieur</option>
+              <option>Plante ornementale</option>
+              <option>Succulente</option>
+            </select></label
+          ><label for="order"
+            >Trier par<select id="order">
+              <option value="original">Ordre du catalogue</option>
+              <option value="name:1">Nom · A à Z</option>
+              <option value="name:-1">Nom · Z à A</option>
+              <option value="price:1">Prix croissant</option>
+              <option value="price:-1">Prix décroissant</option>
+              <option value="quantity:1">Stock croissant</option>
+              <option value="quantity:-1">Stock décroissant</option>
+            </select></label
+          >
+        </div>
+        <p id="count" role="status">Aperçu de la carte</p>
+        <p id="notice" role="status"></p>
+        <div id="cards" class="cards grid gap-4">
+          <article class="card" data-preview>
+            <div class="photo">
+              <img
+                src="assets/photos/photo-1515586000433-45406d8e6662.jpg"
+                alt=""
+              /><span class="badge" hidden>Stock critique</span>
+            </div>
+            <div class="body">
+              <p class="eyebrow">Aromatique</p>
+              <h3>Menthe Verte</h3>
+              <p class="latin">Mentha spicata</p>
+              <div class="stats flex justify-between">
+                <span>46 unités</span><b>15 DH</b>
+              </div>
+              <div class="actions flex gap-2">
+                <a class="link-button" href="plant.html?mode=edit">Modifier</a
+                ><button data-action="delete">Supprimer</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <button id="retry" hidden>Réessayer le chargement</button>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap flex justify-between">
+        <span>FloraDesk</span><a href="#dashboard">Haut de page ↑</a>
+      </div>
+    </footer>
+
+    <template id="card"
+      ><article class="card">
+        <div class="photo">
+          <img loading="lazy" alt="" /><span class="badge" hidden
+            >Stock critique</span
+          >
+        </div>
+        <div class="body">
+          <p class="eyebrow"></p>
+          <h3></h3>
+          <p class="latin"></p>
+          <div class="stats flex justify-between"><span></span><b></b></div>
+          <div class="actions flex gap-2">
+            <button data-action="edit">Modifier</button
+            ><button data-action="delete">Supprimer</button>
+          </div>
+        </div>
+      </article></template
+    >
+  </body>
+</html>
