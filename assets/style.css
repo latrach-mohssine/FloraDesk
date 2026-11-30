@@ -82,7 +82,7 @@ h2 {
 }
 .overview {
   display: grid;
-  grid-template-columns: 1.65fr 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .kpis {
@@ -397,4 +397,27 @@ select {
   background: white;
   border: 1px solid var(--line);
   border-radius: 14px;
+}
+
+#meteo { padding: clamp(20px, 3vw, 38px); }
+#meteo h2 { font-size: clamp(26px, 3vw, 36px); }
+#weatherForm { max-width: 560px; }
+#forecast:empty { display: none; }
+.weather-readings { margin: 18px 0 10px; }
+.weather-readings > div {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid #ffffff42;
+}
+.weather-readings dt { font-weight: 600; }
+.weather-readings dt span { display: inline-block; min-width: 2em; }
+.weather-readings dd { margin: 0; font-size: 1.1rem; }
+#plant-dialog { margin: auto; }
+#plant-dialog input, #plant-dialog select { min-width: 0; }
+@media (max-width: 600px) {
+  .weather-readings > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .weather-readings > div:last-child { grid-template-columns: 1fr; }
 }
