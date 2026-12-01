@@ -28,31 +28,33 @@ export function showprixCount(data) {
 //////////////////////////////
 
 export function desplayCreatures(datas) {
-   const template = document.querySelector("#card")
-   const container = document.querySelector("#cards")
-   container.innerHTML = ""
-  datas.plants.forEach(data => {
-     const article = template.content.firstElementChild.cloneNode(true)
-     article.dataset.id = `${data.id}`
-     const img = article.querySelector("img")
-     const span = article.querySelector(".badge")
-     const P_scientificName = article.querySelector(".latin")
-     const P_category = article.querySelector(".eyebrow")
-     const names = article.querySelector("h3")
-img.alt = data.name
-img.src = data.image
-P_category.textContent= data.category
-P_scientificName.textContent= data.scientificName
-if (data.quantity <=5) {
-    span.hidden = false
-}else{
-    span.hidden = true
-}
-names.textContent = data.name
+  const template = document.querySelector("#card");
+  const container = document.querySelector("#cards");
+  container.innerHTML = "";
+  datas.plants.forEach((data) => {
+    const article = template.content.firstElementChild.cloneNode(true);
+    article.dataset.id = `${data.id}`;
+    const img = article.querySelector("img");
+    const span = article.querySelector(".badge");
+    const P_scientificName = article.querySelector(".latin");
+    const P_category = article.querySelector(".eyebrow");
+    const P_prix_unites = article.querySelector(".stats");
+    const span_quantity = P_prix_unites.querySelector("span");
+    const b_price = P_prix_unites.querySelector("b");
+    const names = article.querySelector("h3");
+    span_quantity.textContent = `${data.quantity} unités`;
+    b_price.textContent = `${data.price} DH`;
+    img.alt = data.name;
+    img.src = data.image;
+    P_category.textContent = data.category;
+    P_scientificName.textContent = data.scientificName;
+    if (data.quantity <= 5) {
+      span.hidden = false;
+    } else {
+      span.hidden = true;
+    }
+    names.textContent = data.name;
 
-
-container.append(article)
+    container.append(article);
   });
-  
-   
 }
