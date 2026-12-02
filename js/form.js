@@ -1,3 +1,5 @@
+import { isImageValid } from "./validation.js";
+
 const formInput = document.querySelector("#plantForm");
 const nameSelect = formInput.querySelector("#name");
 const scientificNameSelect = formInput.querySelector("#scientificName");
@@ -9,7 +11,7 @@ const wateringSelect = formInput.querySelector("#watering");
 const imageSelect = formInput.querySelector("#image");
 
 const nameErrorSelectError = formInput.querySelector("#name-error");
-const scientificNameSelectError = formInput.querySelector("#scientificName-error",);
+const scientificNameSelectError = formInput.querySelector("#scientificName-error");
 const plantCategorySelectError = formInput.querySelector("#category-error");
 const expositionSelectError = formInput.querySelector("#exposition-error");
 const quantitySelectError = formInput.querySelector("#quantity-error");
@@ -21,7 +23,8 @@ const buttonAjouter = formInput.querySelector(".primary");
 const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
 const quantityRegex = /^\d+$/;
 const priceRegex = /^\d+(?:[.,]\d{1,2})?$/;
-const imageRegex =/^https?:\/\/[^/\s?#]+\/[^\s?#]*\.(?:jpg|jpeg|png|webp|gif)$/i;
+
+
 
 function isFormValid() {
   const price = priceSelect.value.trim();
@@ -35,7 +38,7 @@ function isFormValid() {
     priceRegex.test(price) &&
     Number(price.replace(",", ".")) > 0 &&
     wateringSelect.value !== "" &&
-    (image === "" || imageRegex.test(image))
+    (isImageValid(image))
   );
 }
 buttonAjouter.disabled = !isFormValid();
@@ -92,13 +95,13 @@ formInput.addEventListener("input", (event) => {
         wateringSelectError.textContent = "";
       }
       break;
-    case "image":
-      if (value !== "" && !imageRegex.test(value)) {
-        imageSelectError.textContent = "Entrez un lien d’image valide.";
-      } else {
-        imageSelectError.textContent = "";
-      }
-      break;
+   case "image":
+  if (isImageValid(value)) {
+    imageSelectError.textContent = "";
+  } else {
+    imageSelectError.textContent = "Entrez un lien d’image valide.";
+  }
+  break;
 
     default:
       break;
@@ -107,14 +110,35 @@ formInput.addEventListener("input", (event) => {
 });
 
 
-formInput.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const nameSelect = formInput.querySelector("#name");
-  const scientificNameSelect = formInput.querySelector("#scientificName");
-  const plantCategorySelect = formInput.querySelector("#plant-category");
-  const expositionSelect = formInput.querySelector("#exposition");
-  const quantitySelect = formInput.querySelector("#quantity");
-  const priceSelect = formInput.querySelector("#price");
-  const wateringSelect = formInput.querySelector("#watering");
-  const imageSelect = formInput.querySelector("#image");
-});
+
+export function initPlantForm(oneAddPlant) {
+  formInput.addEventListener("submit", (event) => {
+     event.preventDefault();
+     if(!isFormValid()){
+        return
+     }
+
+     const newPlant = {
+         
+      
+      "name": nameSelect.value.trim(),
+      "scientificName": scientificNameSelect.value.trim(),
+      "category": plantCategorySelect.value,
+      "exposition": expositionSelect.value,
+      "watering": wateringSelect.value,
+      "quantity": Number(quantitySelect.value),
+      "price": Number(priceSelect.value.trim().replace(",",".")),
+      "image": imageSelect.value
+    }
+     const added= oneAddPlant(newPlant)
+     if (!added) {
+        nameErrorSelectError.textContent = "Cette plante existe déjà.";
+        nameSelect.focus()
+        return
+     }
+
+     formInput.reset()
+     buttonAjouter.disabled =!isFormValid()
+     formInput.closest("dialog").close()
+  })
+}
