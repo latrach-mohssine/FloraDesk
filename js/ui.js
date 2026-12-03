@@ -58,3 +58,4 @@ export function desplayCreatures(datas) {
     container.append(article);
   });
 }
+

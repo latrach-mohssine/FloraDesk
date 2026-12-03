@@ -1,5 +1,5 @@
 
-const imageRegex = /^https?:\/\/[^/\s?#]+\/[^\s?#]*\.(?:jpg|jpeg|png|webp|gif)$/i;
+const imageRegex = /^https?:\/\/[^/\s?#]+\/[^\s?#]*(\.(?:jpg|jpeg|png|webp|gif))?(\?\S*)?$/i;
 
 
 export function isImageValid(value) {

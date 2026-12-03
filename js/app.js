@@ -1,8 +1,15 @@
 import { showRefrenceCount , showprixCount , showValeurTotalPrix , desplayCreatures} from "./ui.js";
-import { initPlantForm } from "./form.js";
+import { initPlantForm , aficherModifierSelect  } from "./form.js";
 
 // console.log("hello");
 
+function savedPlantsNew(dataplants) {
+    localStorage.setItem("floraDeskPlants", JSON.stringify(dataplants))
+showRefrenceCount(dataplants)
+showprixCount(dataplants)
+showValeurTotalPrix(dataplants)
+desplayCreatures(dataplants)
+}
 const savedPlants = localStorage.getItem("floraDeskPlants")
 let data;
 try {
@@ -16,12 +23,29 @@ try {
 }else{
     data = JSON.parse(savedPlants)
 }
-initPlantForm(addPlant)
+
+initPlantForm(addPlant , data ,savedPlantsNew )
 console.log(data.plants)
 showRefrenceCount(data)
 showprixCount(data)
 showValeurTotalPrix(data)
 desplayCreatures(data)
+
+
+const modifier = document.querySelector("#cards")
+modifier.addEventListener("click",(event)=>{
+if(!event.target.closest('[data-action="edit"]')){
+    return
+}
+  const article =   event.target.closest("article")//#edit-plants
+ const id = article.dataset.id
+//  console.log(id);
+ const dataSelected =  data.plants.find((value) => value.id === id)
+ console.log(dataSelected)
+ aficherModifierSelect(dataSelected)
+
+})
+
 
 }  catch (error) {
   document.querySelector("#cards").textContent =
@@ -41,14 +65,8 @@ function addPlant(newPlant) {
     newPlant.id = `plt-${String(nextNumber).padStart(3,"0")}`
     console.log(newPlant)
     data.plants.push(newPlant)
-   
-    localStorage.setItem("floraDeskPlants", JSON.stringify(data))
-    console.log(data.plants)
-showRefrenceCount(data)
-showprixCount(data)
-showValeurTotalPrix(data)
-desplayCreatures(data)
+   savedPlantsNew(data)
+
 return true
 }
-
 
