@@ -70,3 +70,30 @@ function addPlant(newPlant) {
 return true
 }
 
+ function supremerPlant(data , findIndex) {
+  
+const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+if (confirmation) {
+    data.plants.splice(findIndex,1)
+    savedPlantsNew(data)
+} else {
+    return
+}}
+const article =  document.querySelector("#cards")
+    article.addEventListener("click",(event)=>{
+if(!event.target.closest('[data-action="delete"]')){
+    return
+}
+ 
+ const article =   event.target.closest("article")//#edit-plants
+ const id = article.dataset.id
+  const findInex =  data.plants.findIndex((value) => value.id === id)
+   if (findInex === -1) {
+        return
+       }
+//  console.log(id);
+ supremerPlant(data , findInex)
+
+})
+
+
