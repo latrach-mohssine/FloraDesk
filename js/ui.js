@@ -59,3 +59,15 @@ export function desplayCreatures(datas) {
   });
 }
 
+export function displayWeather(weatherData, coordinates , result) {
+    const nameCity = document.querySelector("#forecast")
+    const advice = document.querySelector("#advice")
+    const temperature = document.querySelector("#temperature")
+    const wind = document.querySelector("#wind")
+    const rain = document.querySelector("#rain")
+    nameCity.textContent = coordinates.name
+    temperature.textContent = weatherData.temperature_2m
+    wind.textContent = weatherData.wind_speed_10m
+    rain.textContent = weatherData.precipitation
+    advice.textContent = result
+}
