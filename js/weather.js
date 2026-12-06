@@ -69,6 +69,13 @@ if (!response.ok) {
 }
 
 const weatherForm = document.querySelector("#weatherForm");
+ const inputValue = weatherForm.querySelector("#city");
+const lastCity = localStorage.getItem("floraDeskLastCity");
+
+if (lastCity) {
+    inputValue.value = lastCity;
+}
+
 weatherForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const inputValue = weatherForm.querySelector("#city");
@@ -82,10 +89,12 @@ weatherForm.addEventListener("submit", async (event) => {
 buttonSubmet.disabled = true
    erorParagraph.textContent = "Chargement...";
     const coordinates = await getCoordinates(city);
-      const weatherData = await   getWeather(coordinates)
+    const weatherData = await getWeather(coordinates);
+     
 console.table(weatherData, coordinates);
 const result =  getWateringAdvice(weatherData)
    displayWeather(weatherData, coordinates , result)
+   localStorage.setItem("floraDeskLastCity", city);
   } catch (error) {
     erorParagraph.textContent = error.message;
   }finally{
@@ -93,5 +102,3 @@ const result =  getWateringAdvice(weatherData)
   }
 
 });
-
-
