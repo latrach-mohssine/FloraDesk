@@ -12,6 +12,13 @@ FloraDesk — Gestion de pépinière
 
 [GitHub Project Board](https://github.com/users/latrach-mohssine/projects/1/views/1)
 
+## Captures d'écran
+
+### Version mobile
+![Mobile](screenshots/mobile-dashboard.png)
+
+### Version desktop
+![Desktop](screenshots/desktop-dashboard.png)
 
 Présentation
 
