@@ -1,5 +1,18 @@
 FloraDesk — Gestion de pépinière
 
+## Live Demo
+
+[Visit FloraDesk](https://latrach-mohssine.github.io/FloraDesk/)
+
+## GitHub Repository
+
+[View Source Code](https://github.com/latrach-mohssine/FloraDesk)
+
+## GitHub Project Board
+
+[GitHub Project Board](https://github.com/users/latrach-mohssine/projects/1/views/1)
+
+
 Présentation
 
 FloraDesk est une application web de gestion de pépinière. Elle permet de gérer les plantes, suivre les stocks, consulter les statistiques et afficher les informations météorologiques d'une ville.
