@@ -9,6 +9,7 @@
     <script type="module" src="js/app.js"></script>
     <script type="module" src="js/form.js"></script>
     <script type="module" src="js/weather.js"></script>
+    
   </head>
   <body>
     <a class="skip" href="#inventory">Aller à l’inventaire</a>
@@ -61,7 +62,7 @@
                 <option>Casablanca</option>
                 <option>Marrakech</option>
                 <option>Meknès</option></datalist
-              ><button type="submit">Consulter</button>
+              ><button id="submit-weather" type="submit">Consulter</button>
             </form>
             <p id="forecast" role="status"></p>
             <dl class="weather-readings">
@@ -111,7 +112,7 @@
         <p id="count" role="status">Aperçu de la carte</p>
         <p id="notice" role="status"></p>
         <div id="cards" class="cards grid gap-4">
-          <article class="card" data-preview data-id="plt-001">
+          <!-- <article class="card" data-preview data-id="plt-001">
             <div class="photo">
               <img
                 src="assets/photos/photo-1515586000433-45406d8e6662.jpg"
@@ -129,7 +130,7 @@
                 <button  type="button" data-action="edit" commandfor="plant-dialog" command="show-modal">Modifier</button><button data-action="delete">Supprimer</button>
               </div>
             </div>
-          </article>
+          </article> -->
         </div>
         <button id="retry" hidden>Réessayer le chargement</button>
       </section>

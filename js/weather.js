@@ -75,10 +75,12 @@ weatherForm.addEventListener("submit", async (event) => {
   if (!inputValue.value.trim()) {
     return;
   }
+  const buttonSubmet = document.querySelector("#submit-weather")
   const erorParagraph = document.querySelector("#forecast");
   const city = inputValue.value.trim();
   try {
-    erorParagraph.textContent = "";
+buttonSubmet.disabled = true
+   erorParagraph.textContent = "Chargement...";
     const coordinates = await getCoordinates(city);
       const weatherData = await   getWeather(coordinates)
 console.table(weatherData, coordinates);
@@ -86,6 +88,8 @@ const result =  getWateringAdvice(weatherData)
    displayWeather(weatherData, coordinates , result)
   } catch (error) {
     erorParagraph.textContent = error.message;
+  }finally{
+    buttonSubmet.disabled = false
   }
 
 });

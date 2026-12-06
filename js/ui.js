@@ -30,6 +30,12 @@ export function showprixCount(data) {
 export function desplayCreatures(datas) {
   const template = document.querySelector("#card");
   const container = document.querySelector("#cards");
+  const vide = document.querySelector('#notice');
+  if (datas.plants.length === 0 ) {
+  
+    vide.textContent = "Aucune plante trouvée."
+   
+  }else{vide.textContent = ""}
   container.innerHTML = "";
   datas.plants.forEach((data) => {
     const article = template.content.firstElementChild.cloneNode(true);
@@ -66,8 +72,8 @@ export function displayWeather(weatherData, coordinates , result) {
     const wind = document.querySelector("#wind")
     const rain = document.querySelector("#rain")
     nameCity.textContent = coordinates.name
-    temperature.textContent = weatherData.temperature_2m
-    wind.textContent = weatherData.wind_speed_10m
-    rain.textContent = weatherData.precipitation
+    temperature.textContent = weatherData.temperature_2m+ " °C"
+    wind.textContent = weatherData.wind_speed_10m+ " km/h"
+    rain.textContent = weatherData.precipitation+ " mm"
     advice.textContent = result
 }
