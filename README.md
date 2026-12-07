@@ -15,9 +15,11 @@ FloraDesk — Gestion de pépinière
 ## Captures d'écran
 
 ### Version mobile
+
 ![Mobile](screenshots/mobile-dashboard.png)
 
 ### Version desktop
+
 ![Desktop](screenshots/desktop-dashboard.png)
 
 Présentation

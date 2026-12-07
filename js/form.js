@@ -1,4 +1,8 @@
+// Importation du module de validation
+
 import { isImageValid } from "./validation.js";
+
+// Sélection des champs du formulaire
 
 const formInput = document.querySelector("#plantForm");
 const nameSelect = formInput.querySelector("#name");
@@ -10,35 +14,29 @@ const priceSelect = formInput.querySelector("#price");
 const wateringSelect = formInput.querySelector("#watering");
 const imageSelect = formInput.querySelector("#image");
 
-const nameErrorSelectError = formInput.querySelector("#name-error");
-const scientificNameSelectError = formInput.querySelector(
-  "#scientificName-error",
-);
+// Sélection des messages d'erreur
+
+const nameError = formInput.querySelector("#name-error");
 const plantCategorySelectError = formInput.querySelector("#category-error");
 const expositionSelectError = formInput.querySelector("#exposition-error");
 const quantitySelectError = formInput.querySelector("#quantity-error");
 const priceSelectError = formInput.querySelector("#price-error");
 const wateringSelectError = formInput.querySelector("#watering-error");
 const imageSelectError = formInput.querySelector("#image-error");
-const buttonAjouter = formInput.querySelector(".primary");
+const submitButton = formInput.querySelector(".primary");
+
+// Expressions régulières (Regex)
 
 const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
 const quantityRegex = /^\d+$/;
 const priceRegex = /^\d+(?:[.,]\d{1,2})?$/;
 
+// Vérification de la validité du formulaire
+
 function isFormValid() {
   const price = priceSelect.value.trim();
   const image = imageSelect.value.trim();
-  // console.table({
-  //   name: nameRegex.test(nameSelect.value.trim()),
-  //   category: plantCategorySelect.value !== "",
-  //   exposition: expositionSelect.value !== "",
-  //   quantity: quantityRegex.test(quantitySelect.value.trim()),
-  //   price: priceRegex.test(price),
-  //   pricePositive: Number(price.replace(",", ".")) > 0,
-  //   watering: wateringSelect.value !== "",
-  //   image: isImageValid(image)
-  // });
+
   return (
     nameRegex.test(nameSelect.value.trim()) &&
     plantCategorySelect.value !== "" &&
@@ -50,20 +48,22 @@ function isFormValid() {
     isImageValid(image)
   );
 }
-buttonAjouter.disabled = !isFormValid();
+submitButton.disabled = !isFormValid();
+
+// Validation en temps réel
 
 formInput.addEventListener("input", (event) => {
   const value = event.target.value.trim();
   const id = event.target.id;
-  console.log(id);
+
 
   switch (id) {
     case "name":
       if (!nameRegex.test(value)) {
-        nameErrorSelectError.textContent =
+        nameError.textContent =
           "Nom invalide (2 à 40 caractères, sans chiffres).";
       } else {
-        nameErrorSelectError.textContent = "";
+        nameError.textContent = "";
       }
 
       break;
@@ -116,17 +116,20 @@ formInput.addEventListener("input", (event) => {
     default:
       break;
   }
-  buttonAjouter.disabled = !isFormValid();
-  //   console.log("Form valid:", isFormValid());
-  // console.log("Button disabled:", buttonAjouter.disabled);
+  submitButton.disabled = !isFormValid();
+
 });
 
-export function initPlantForm(oneAddPlant, datas, savedPlantsNew) {
+// Gestion de la soumission du formulaire
+
+export function initPlantForm(onAddPlant, data, saveAndRefreshPlants) {
   formInput.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!isFormValid()) {
       return;
     }
+
+// Récupération des données du formulaire
 
     const newPlant = {
       name: nameSelect.value.trim(),
@@ -138,64 +141,80 @@ export function initPlantForm(oneAddPlant, datas, savedPlantsNew) {
       price: Number(priceSelect.value.trim().replace(",", ".")),
       image: imageSelect.value,
     };
-    const formDaSeId = formInput.dataset.editId;
-    if (!formDaSeId) {
-      const added = oneAddPlant(newPlant);
+    const editId = formInput.dataset.editId;
+
+// Ajout d'une nouvelle plante
+
+    if (!editId) {
+      const added = onAddPlant(newPlant);
       if (!added) {
-        nameErrorSelectError.textContent = "Cette plante existe déjà.";
+        nameError.textContent = "Cette plante existe déjà.";
         nameSelect.focus();
         return;
       }
       formInput.reset();
-      buttonAjouter.disabled = !isFormValid();
+      submitButton.disabled = !isFormValid();
 
       formInput.closest("dialog").close();
     } else {
-      const findInex = datas.plants.findIndex((n) => n.id === formDaSeId);
-      if (findInex === -1) {
+
+// Modification d'une plante existante
+
+      const plantIndex = data.plants.findIndex((n) => n.id === editId);
+      if (plantIndex === -1) {
         return;
       }
+
+// Vérification des doublons
+
       const nameToCheck = nameSelect.value.trim().toLocaleLowerCase();
-      const alreadyExists = datas.plants.some(
+      const alreadyExists = data.plants.some(
         (plant) =>
           plant.name.trim().toLocaleLowerCase() === nameToCheck &&
-          plant.id !== datas.plants[findInex].id,
+          plant.id !== data.plants[plantIndex].id,
       );
       if (alreadyExists) {
-        nameErrorSelectError.textContent = "Cette plante existe déjà.";
+        nameError.textContent = "Cette plante existe déjà.";
         nameSelect.focus();
         return;
       }
-      console.log(alreadyExists);
-      datas.plants[findInex].name = nameSelect.value.trim();
-      datas.plants[findInex].scientificName = scientificNameSelect.value.trim();
-      datas.plants[findInex].category = plantCategorySelect.value;
-      datas.plants[findInex].exposition = expositionSelect.value;
-      datas.plants[findInex].watering = wateringSelect.value;
-      datas.plants[findInex].quantity = Number(quantitySelect.value);
-      datas.plants[findInex].price = Number(
+    
+// Mise à jour des données de la plante
+
+      data.plants[plantIndex].name = nameSelect.value.trim();
+      data.plants[plantIndex].scientificName = scientificNameSelect.value.trim();
+      data.plants[plantIndex].category = plantCategorySelect.value;
+      data.plants[plantIndex].exposition = expositionSelect.value;
+      data.plants[plantIndex].watering = wateringSelect.value;
+      data.plants[plantIndex].quantity = Number(quantitySelect.value);
+      data.plants[plantIndex].price = Number(
         priceSelect.value.trim().replace(",", "."),
       );
-      datas.plants[findInex].image = imageSelect.value;
-      savedPlantsNew(datas);
+      data.plants[plantIndex].image = imageSelect.value;
+
+// Sauvegarde et réinitialisation du formulaire
+
+      saveAndRefreshPlants(data);
       formInput.reset();
-      buttonAjouter.disabled = !isFormValid();
+      submitButton.disabled = !isFormValid();
       delete formInput.dataset.editId;
       formInput.closest("dialog").close();
     }
   });
 }
 
-export function aficherModifierSelect(obj) {
-  nameSelect.value = obj.name;
-  scientificNameSelect.value = obj.scientificName;
-  plantCategorySelect.value = obj.category;
-  expositionSelect.value = obj.exposition;
-  quantitySelect.value = obj.quantity;
-  priceSelect.value = obj.price;
-  wateringSelect.value = obj.watering;
-  imageSelect.value = obj.image;
-  buttonAjouter.disabled = false;
-  formInput.dataset.editId = obj.id;
-  console.log(formInput.dataset.editId);
+// Préremplissage du formulaire de modification
+
+export function fillPlantForm(plant) {
+  nameSelect.value = plant.name;
+  scientificNameSelect.value = plant.scientificName;
+  plantCategorySelect.value = plant.category;
+  expositionSelect.value = plant.exposition;
+  quantitySelect.value = plant.quantity;
+  priceSelect.value = plant.price;
+  wateringSelect.value = plant.watering;
+  imageSelect.value = plant.image;
+  submitButton.disabled = false;
+  formInput.dataset.editId = plant.id;
+
 }

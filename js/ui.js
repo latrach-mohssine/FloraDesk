@@ -1,12 +1,14 @@
-export function showRefrenceCount(data) {
+// Nombre de références
+
+export function showReferenceCount(data) {
   const container = document.querySelector("#refs");
   const number = data.plants.length;
   container.textContent = `${number}`;
 }
 
-///////////////////////////
+// Valeur totale du stock
 
-export function showValeurTotalPrix(data) {
+export function showStockValue(data) {
   const container = document.querySelector("#value");
   const number = data.plants.reduce(
     (sum, value) => sum + value.quantity * value.price,
@@ -15,9 +17,9 @@ export function showValeurTotalPrix(data) {
   container.textContent = `${number}`;
 }
 
-//////////////////////////
+// Quantité totale en stock
 
-export function showprixCount(data) {
+export function showTotalQuantity(data) {
   const container = document.querySelector("#units");
 
   const valour = data.plants.reduce((sum, value) => sum + value.quantity, 0);
@@ -25,18 +27,24 @@ export function showprixCount(data) {
   container.textContent = `${valour}`;
 }
 
-//////////////////////////////
+// Affichage des cartes des plantes
 
-export function desplayCreatures(datas) {
+export function displayPlants(datas) {
   const template = document.querySelector("#card");
   const container = document.querySelector("#cards");
-  const vide = document.querySelector('#notice');
-  if (datas.plants.length === 0 ) {
-  
-    vide.textContent = "Aucune plante trouvée."
-   
-  }else{vide.textContent = ""}
+  const vide = document.querySelector("#notice");
+
+// Gestion des résultats vides
+
+  if (datas.plants.length === 0) {
+    vide.textContent = "Aucune plante trouvée.";
+  } else {
+    vide.textContent = "";
+  }
   container.innerHTML = "";
+
+// Création des cartes à partir du template
+
   datas.plants.forEach((data) => {
     const article = template.content.firstElementChild.cloneNode(true);
     article.dataset.id = `${data.id}`;
@@ -54,6 +62,9 @@ export function desplayCreatures(datas) {
     img.src = data.image;
     P_category.textContent = data.category;
     P_scientificName.textContent = data.scientificName;
+
+// Gestion du stock critique
+
     if (data.quantity <= 5) {
       span.hidden = false;
     } else {
@@ -65,15 +76,17 @@ export function desplayCreatures(datas) {
   });
 }
 
-export function displayWeather(weatherData, coordinates , result) {
-    const nameCity = document.querySelector("#forecast")
-    const advice = document.querySelector("#advice")
-    const temperature = document.querySelector("#temperature")
-    const wind = document.querySelector("#wind")
-    const rain = document.querySelector("#rain")
-    nameCity.textContent = coordinates.name
-    temperature.textContent = weatherData.temperature_2m+ " °C"
-    wind.textContent = weatherData.wind_speed_10m+ " km/h"
-    rain.textContent = weatherData.precipitation+ " mm"
-    advice.textContent = result
+// Affichage des données météo
+
+export function displayWeather(weatherData, coordinates, result) {
+  const nameCity = document.querySelector("#forecast");
+  const advice = document.querySelector("#advice");
+  const temperature = document.querySelector("#temperature");
+  const wind = document.querySelector("#wind");
+  const rain = document.querySelector("#rain");
+  nameCity.textContent = coordinates.name;
+  temperature.textContent = weatherData.temperature_2m + " °C";
+  wind.textContent = weatherData.wind_speed_10m + " km/h";
+  rain.textContent = weatherData.precipitation + " mm";
+  advice.textContent = result;
 }
