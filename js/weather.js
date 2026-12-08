@@ -119,4 +119,6 @@ weatherForm.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
   }
 });
+ if (lastCity) {
   weatherForm.requestSubmit()
+ }
