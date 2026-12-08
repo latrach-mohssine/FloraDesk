@@ -12,6 +12,10 @@ import { initPlantForm, fillPlantForm } from "./form.js";
 
 function saveAndRefreshPlants(dataplants) {
   localStorage.setItem("floraDeskPlants", JSON.stringify(dataplants));
+
+
+
+
   showReferenceCount(dataplants);
   showTotalQuantity(dataplants);
   showStockValue(dataplants);
@@ -21,6 +25,7 @@ function saveAndRefreshPlants(dataplants) {
 // Chargement des plantes
 
 const savedPlants = localStorage.getItem("floraDeskPlants");
+
 let data;
 try {
   if (savedPlants === null) {
@@ -181,3 +186,9 @@ function applyFilters(searchInput, categoryInput, orderInput) {
     return { plants: result.plants.sort((a, b) => b.quantity - a.quantity) };
   }
 }
+
+
+
+
+
+// name("mouhssine")

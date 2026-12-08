@@ -81,6 +81,7 @@ const lastCity = localStorage.getItem("floraDeskLastCity");
 
 if (lastCity) {
   cityInput.value = lastCity;
+
 }
 
 // Gestion de la recherche météo
@@ -110,6 +111,7 @@ weatherForm.addEventListener("submit", async (event) => {
 
     localStorage.setItem("floraDeskLastCity", city);
 
+
     // Gestion des erreurs
   } catch (error) {
     forecastMessage.textContent = error.message;
@@ -117,3 +119,4 @@ weatherForm.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
   }
 });
+  weatherForm.requestSubmit()

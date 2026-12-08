@@ -90,3 +90,13 @@ export function displayWeather(weatherData, coordinates, result) {
   rain.textContent = weatherData.precipitation + " mm";
   advice.textContent = result;
 }
+
+
+
+
+
+
+
+// export function name(params) {
+//   console.log("Bienvenue " + params)
+// }
